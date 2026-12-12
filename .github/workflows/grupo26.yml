@@ -1,0 +1,39 @@
+name: Grupo 26
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  GRUPO: "Grupo 26"
+  CURSO: "Herramientas de Desarrollo"
+  MOSTRAR_DESPEDIDA: "true"
+
+jobs:
+  ejecucion-workflow:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Prueba de mensajes
+        run: echo "¡Hola integrantes del Grupo 26! Bienvenidos al workflow de GitHub Actions."
+
+      - name: Variables creada en el workflow
+        run: |
+          echo "Nombre del grupo: $GRUPO"
+          echo "Curso: $CURSO"
+          echo "Variable de control de despedida: $MOSTRAR_DESPEDIDA"
+
+      - name: Variables del entorno del Github Actions
+        run: |
+          echo "Repositorio completo (GITHUB_REPOSITORY): $GITHUB_REPOSITORY"
+          echo "Propietario del repositorio (GITHUB_REPOSITORY_OWNER): $GITHUB_REPOSITORY_OWNER"
+          echo "Rama que activó el workflow (GITHUB_REF_NAME): $GITHUB_REF_NAME"
+
+      - name: Con Despedida
+        if: ${{ env.MOSTRAR_DESPEDIDA == 'true' }}
+        run: echo "¡Hasta luego, Grupo 26! El flujo de trabajo ha finalizado con éxito."
+
+      - name: Sin despedida
+        if: ${{ env.MOSTRAR_DESPEDIDA == 'false' }}
+        run: echo "Este mensaje no se imprimirá porque la condición es falsa."
